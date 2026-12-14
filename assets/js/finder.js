@@ -1,0 +1,85 @@
+( function () {
+	'use strict';
+	var cfg = window.lkdFinder;
+	var form = document.querySelector( '[data-finder]' );
+	var out = document.querySelector( '[data-finder-result]' );
+	if ( ! cfg || ! form || ! out ) {
+		return;
+	}
+
+	var NAMES = {
+		use: { desktop: 'masaüstü kullanımı', oldhw: 'eski donanım', server: 'sunucu ve bulut', advanced: 'ileri düzey özelleştirme' },
+		rel: { numbered: 'numaralı sürümler', lts: 'uzun süreli destek', rolling: 'sürekli güncelleme' },
+		pkg: { deb: 'DEB/APT', rpm: 'RPM', pacman: 'pacman', other: 'kendi paket yöneticisi' },
+		sys: { prebuilt: 'hazır paketler', source: 'kaynak koddan derleme', declarative: 'bildirimsel yapılandırma', image: 'imaj tabanlı güncelleme' }
+	};
+	var SECTIONS = [ [ 'use', 'kullanim-amaci', 'Kullanım Amacı' ], [ 'rel', 'surum-modeli', 'Sürüm Modeli' ], [ 'pkg', 'paket-yonetimi', 'Paket Yönetimi' ], [ 'sys', 'sistem-yonetimi', 'Sistem Yönetimi' ] ];
+
+	function has( list, v ) { return list.indexOf( v ) > -1; }
+
+	function matches( d, a ) {
+		return {
+			use: has( d.use, a.use ),
+			rel: a.rel !== 'any' && has( d.rel, a.rel ),
+			pkg: a.pkg !== 'any' && d.pkg === a.pkg,
+			sys: has( d.sys, a.sys )
+		};
+	}
+
+	function score( d, a ) {
+		var m = matches( d, a );
+		var s = ( m.use ? 6 : 0 ) + ( m.rel ? 3 : 0 ) + ( m.pkg ? 4 : 0 ) + ( m.sys ? 4 : 0 );
+		// İlk kez kullananlar için hafif bir kolaylık önceliği (masaüstü amacı).
+		return s;
+	}
+
+	function el( tag, cls, text ) {
+		var e = document.createElement( tag );
+		if ( cls ) { e.className = cls; }
+		if ( text ) { e.textContent = text; }
+		return e;
+	}
+
+	form.addEventListener( 'submit', function ( ev ) {
+		ev.preventDefault();
+		var f = new FormData( form );
+		var a = { use: f.get( 'use' ), rel: f.get( 'rel' ), pkg: f.get( 'pkg' ), sys: f.get( 'sys' ) };
+		if ( ! a.use || ! a.rel || ! a.pkg || ! a.sys ) {
+			out.replaceChildren( el( 'p', 'finder__warn', 'Lütfen dört soruyu da yanıtlayın.' ) );
+			return;
+		}
+		var ranked = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i }; } )
+			.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } ).slice( 0, 3 );
+
+		var wrap = el( 'div', 'finder__cards' );
+		ranked.forEach( function ( item, i ) {
+			var d = item.d;
+			var m = matches( d, a );
+			var card = el( 'article', 'finder__card' + ( i === 0 ? ' is-top' : '' ) );
+			if ( i === 0 ) { card.appendChild( el( 'span', 'finder__badge', 'En uygun' ) ); }
+			var av = el( 'span', 'finder__avatar', d.n.charAt( 0 ) );
+			av.style.setProperty( '--c', [ '#c8101e', '#e06400', '#111111', '#a87c00' ][ ( d.n.charCodeAt( 0 ) + d.n.length ) % 4 ] );
+			av.setAttribute( 'aria-hidden', 'true' );
+			card.appendChild( av );
+			card.appendChild( el( 'h3', '', d.n ) );
+			card.appendChild( el( 'p', '', d.d ) );
+			var ok = [];
+			SECTIONS.forEach( function ( s ) { if ( m[ s[ 0 ] ] ) { ok.push( NAMES[ s[ 0 ] ][ a[ s[ 0 ] ] ] ); } } );
+			if ( ok.length ) { card.appendChild( el( 'p', 'finder__why', 'Uyum: ' + ok.join( ', ' ) + '.' ) ); }
+			var link = el( 'a', 'btn' + ( i === 0 ? ' btn--accent' : '' ), d.n + ' profilini aç →' );
+			link.href = cfg.base + d.s + '/';
+			card.appendChild( link );
+			wrap.appendChild( card );
+		} );
+
+		var more = el( 'p', 'finder__more', 'Kılavuzda karşılaştırın: ' );
+		SECTIONS.forEach( function ( s, i ) {
+			var l = el( 'a', '', s[ 2 ] );
+			l.href = cfg.base + s[ 1 ] + '/';
+			more.appendChild( l );
+			if ( i < SECTIONS.length - 1 ) { more.appendChild( document.createTextNode( ' · ' ) ); }
+		} );
+		out.replaceChildren( el( 'h3', 'finder__title', 'Size önerdiklerimiz' ), wrap, more );
+		out.focus();
+	} );
+}() );

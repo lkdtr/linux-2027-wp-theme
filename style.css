@@ -1,0 +1,16 @@
+/*
+Theme Name: LKD Modern
+Theme URI: https://www.linux.org.tr
+Description: Linux Kullanıcıları Derneği (linux.org.tr) için hazırlanmış modern, hızlı, erişilebilir ve karanlık mod destekli klasik WordPress teması. Çok seviyeli menü, öne çıkan karşılama alanı (Customizer), widget alanları ve Gutenberg blok uyumu içerir.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Author: LKD Web Takımı
+Author URI: https://www.linux.org.tr
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain: linux-wp-theme
+Tags: blog, two-columns, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, accessibility-ready, dark-mode
+*/
+
+/* Tüm stiller assets/css/main.css içindedir. */

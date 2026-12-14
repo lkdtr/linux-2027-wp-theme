@@ -1,0 +1,80 @@
+<?php
+/**
+ * Üst kısım.
+ *
+ * @package linux-wp-theme
+ */
+?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'İçeriğe geç', 'linux-wp-theme' ); ?></a>
+
+<header class="site-header">
+	<?php if ( has_nav_menu( 'menu_en' ) ) : ?>
+	<div class="topbar">
+		<div class="container topbar__inner">
+			<span class="topbar__tag"><?php bloginfo( 'description' ); ?></span>
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'menu_en',
+					'container'      => 'nav',
+					'container_class' => 'topbar__nav',
+					'container_aria_label' => __( 'LKD bağlantıları', 'linux-wp-theme' ),
+					'menu_class'     => 'menu menu--inline',
+					'depth'          => 1,
+				)
+			);
+			?>
+		</div>
+	</div>
+	<?php endif; ?>
+
+	<div class="container brand">
+		<a class="brand__link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php if ( has_custom_logo() ) : ?>
+				<?php echo wp_kses_post( get_custom_logo() ); ?>
+			<?php else : ?>
+				<img class="brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/linux-logo-400.png' ); ?>" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/img/linux-logo-400.png' ); ?> 1x, <?php echo esc_url( get_template_directory_uri() . '/assets/img/linux-logo.png' ); ?> 2x" width="127" height="64" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<span class="screen-reader-text"><?php bloginfo( 'name' ); ?></span>
+			<?php endif; ?>
+		</a>
+
+		<div class="brand__banner">
+			<?php if ( is_active_sidebar( 'header-banner' ) ) : ?>
+				<?php dynamic_sidebar( 'header-banner' ); ?>
+			<?php else : ?>
+				<iframe title="<?php esc_attr_e( 'Reklam', 'linux-wp-theme' ); ?>" id="af501f86" name="af501f86" src="https://reklam.lkd.org.tr/www/delivery/afr.php?zoneid=1&amp;target=_blank&amp;cb=<?php echo esc_attr( (string) wp_rand() ); ?>" loading="lazy" scrolling="no" width="468" height="60" allow="autoplay"></iframe>
+			<?php endif; ?>
+		</div>
+
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+			<span class="nav-toggle__bars" aria-hidden="true"></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menü', 'linux-wp-theme' ); ?></span>
+		</button>
+	</div>
+
+	<nav id="primary-nav" class="primary-nav" aria-label="<?php esc_attr_e( 'Ana menü', 'linux-wp-theme' ); ?>">
+		<div class="container primary-nav__inner">
+			<?php
+			$args = array(
+				'theme_location' => 'menu',
+				'container'      => false,
+				'menu_class'     => 'menu menu--primary',
+				'fallback_cb'    => false,
+			);
+			wp_nav_menu( $args );
+			get_search_form();
+			?>
+		</div>
+	</nav>
+</header>
+
+<main id="content" class="site-main">
