@@ -416,3 +416,9 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 .finder__alts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; }
 .finder__alts .btn { font-size: .88rem; padding: .5rem 1rem; }
 .bottom-area--single { grid-template-columns: 1fr; }
+
+/* Ana sayfa: kenar çubuğu yok, 3 sütun */
+.layout--full .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .layout--full .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .layout--full .cards { grid-template-columns: 1fr; } }
+.card__thumb--ph .card__ph { height: 130px; width: auto; max-width: none; }
