@@ -40,6 +40,49 @@
 		return e;
 	}
 
+
+	var LABEL = { pkg: 'Paket yönetimi', rel: 'Sürüm modeli', sys: 'Sistem yönetimi' };
+	function optLabel( key, val ) {
+		var inp = form.querySelector( 'input[name="' + key + '"][value="' + val + '"]' );
+		return inp && inp.nextElementSibling ? inp.nextElementSibling.textContent : val;
+	}
+
+	function showNone( a ) {
+		var box = el( 'div', 'finder__none' );
+		box.appendChild( el( 'h3', 'finder__title', 'Bu seçimlere uygun dağıtım yok' ) );
+		box.appendChild( el( 'p', '', 'Kılavuzdaki sınıflandırmaya göre paket yönetimi, sürüm modeli ve sistem yönetimi tercihlerinizin hepsini birlikte sağlayan bir dağıtım bulunmuyor. Seçimlerinizden birini değiştirmeyi deneyin:' ) );
+		var list = el( 'ul', 'finder__alts' );
+		[ 'sys', 'pkg', 'rel' ].forEach( function ( key ) {
+			var vals = Array.prototype.map.call( form.querySelectorAll( 'input[name="' + key + '"]' ), function ( i ) { return i.value; } );
+			vals.forEach( function ( v ) {
+				if ( v === a[ key ] ) { return; }
+				var o = { use: a.use, rel: a.rel, pkg: a.pkg, sys: a.sys };
+				o[ key ] = v;
+				var n = cfg.distros.filter( function ( d ) {
+					return ( o.pkg === 'any' || d.pkg === o.pkg ) && ( o.rel === 'any' || has( d.rel, o.rel ) ) && has( d.sys, o.sys );
+				} );
+				if ( ! n.length ) { return; }
+				var li = el( 'li' );
+				var b = el( 'button', 'btn', LABEL[ key ] + ': ' + optLabel( key, v ) + ' (' + n.length + ' dağıtım)' );
+				b.type = 'button';
+				b.addEventListener( 'click', function () {
+					form.querySelector( 'input[name="' + key + '"][value="' + v + '"]' ).checked = true;
+					form.requestSubmit();
+				} );
+				li.appendChild( b );
+				list.appendChild( li );
+			} );
+		} );
+		box.appendChild( list );
+		var chg = el( 'p', 'finder__more' );
+		var link = el( 'a', '', 'Ya da seçimleri kendiniz değiştirin ↑' );
+		link.href = '#finder-title';
+		chg.appendChild( link );
+		box.appendChild( chg );
+		out.replaceChildren( box );
+		out.focus();
+	}
+
 	form.addEventListener( 'submit', function ( ev ) {
 		ev.preventDefault();
 		var f = new FormData( form );
@@ -52,25 +95,22 @@
 		function fits( d ) {
 			return ( a.pkg === 'any' || d.pkg === a.pkg ) && ( a.rel === 'any' || has( d.rel, a.rel ) ) && has( d.sys, a.sys );
 		}
-		var all = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i, ok: fits( d ) }; } );
-		var pool = all.filter( function ( x ) { return x.ok; } );
-		var exact = pool.length > 0;
-		if ( ! exact ) {
-			// Hiçbiri tüm ölçütlere uymuyor: sistem yönetimi > paket > sürüm > kullanım sırasıyla en yakınları bul.
-			all.forEach( function ( x ) {
-				var m = matches( x.d, a );
-				x.s = ( m.sys ? 8 : 0 ) + ( a.pkg !== 'any' && x.d.pkg === a.pkg ? 4 : 0 ) + ( m.rel ? 2 : 0 ) + ( m.use ? 1 : 0 );
-			} );
-			pool = all;
+		function fitsWith( d, o ) {
+			return ( o.pkg === 'any' || d.pkg === o.pkg ) && ( o.rel === 'any' || has( d.rel, o.rel ) ) && has( d.sys, o.sys );
+		}
+		var all = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i }; } );
+		var pool = all.filter( function ( x ) { return fitsWith( x.d, a ); } );
+
+		if ( ! pool.length ) {
+			showNone( a );
+			return;
 		}
 		pool.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } );
 		var ranked = pool.slice( 0, 3 );
-		var others = exact ? pool.slice( 3 ) : [];
+		var others = pool.slice( 3 );
 		var note = null;
-		if ( ! exact ) {
-			note = 'Seçimlerinizin hepsine uyan dağıtım yok. Sistem yönetimi ve paket tercihinize öncelik vererek en yakın dağıtımları listeledik; her kartta neyin uymadığı yazıyor:';
-		} else if ( ! matches( ranked[ 0 ].d, a ).use ) {
-			note = 'Seçtiğiniz paket/sürüm/yönetim ölçütlerine uyan dağıtımlar “' + NAMES.use[ a.use ] + '” için kılavuzda ayrıca listelenmiyor; yine de bunlar ölçütlerinize uyuyor:';
+		if ( ! matches( ranked[ 0 ].d, a ).use ) {
+			note = 'Bu ölçütlere uyan dağıtımlar “' + NAMES.use[ a.use ] + '” için kılavuzda ayrıca listelenmiyor; yine de seçtiğiniz paket, sürüm ve yönetim ölçütlerine uyuyorlar:';
 		}
 
 		var wrap = el( 'div', 'finder__cards' );
