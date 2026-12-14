@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LKD_VERSION', '1.0.12' );
+define( 'LKD_VERSION', '1.0.15' );
 
 // links.php şablonu wp_list_bookmarks() kullanıyor; Bağlantı Yöneticisi'ni yeniden etkinleştir.
 add_filter( 'pre_option_link_manager_enabled', '__return_true' );
@@ -345,11 +345,3 @@ function lkd_is_landing() {
 	return is_home() && ! is_paged();
 }
 
-/**
- * Ana sayfada 3 sütunlu ızgara için yazı sayısını 3'ün katı yap.
- */
-add_action( 'pre_get_posts', function ( $q ) {
-	if ( ! is_admin() && $q->is_main_query() && $q->is_home() ) {
-		$q->set( 'posts_per_page', 9 );
-	}
-} );

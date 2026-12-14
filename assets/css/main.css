@@ -79,7 +79,7 @@ p { margin: 0 0 1em; }
 .site-header { background: #fff; color: #111; position: relative; z-index: 50; border-bottom: 4px solid transparent; border-image: var(--swoosh) 1; }
 .topbar { background: var(--brand); font-size: .82rem; color: #fff; }
 .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 36px; }
-.topbar__tag { opacity: .7; }
+.topbar__tag, .topbar__org { opacity: .85; }
 .topbar a { color: #f1e6c4; text-decoration: none; }
 .topbar a:hover { color: var(--sun); }
 .menu { list-style: none; margin: 0; padding: 0; }
@@ -116,8 +116,8 @@ p { margin: 0 0 1em; }
 	.menu--primary li:hover > .sub-menu { opacity: 1; visibility: visible; transform: none; }
 }
 .menu--primary li:focus-within > .sub-menu, .menu--primary li.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
-/* Çok uzun alt menüler (dağıtım profilleri) kaydırılabilsin */
-.menu--primary .sub-menu .sub-menu { max-height: 70vh; overflow-y: auto; }
+/* Çok uzun, altında başka menü olmayan listeler kaydırılabilsin (overflow iç içe alt menüleri keser) */
+.menu--primary .sub-menu .sub-menu:not(:has(.sub-menu)) { max-height: 70vh; overflow-y: auto; }
 .menu--primary .menu-item-has-children > a::after { content: "▾"; margin-left: .35em; font-size: .75em; opacity: .7; }
 .menu--primary .sub-menu .menu-item-has-children > a::after { content: "▸"; float: right; }
 .submenu-toggle { display: none; }
@@ -332,8 +332,7 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 	.menu--primary .sub-menu a:hover { background: rgba(255, 255, 255, .1); color: var(--sun); }
 	.primary-nav .search-field { width: 100%; }
 	.info { grid-template-columns: 1fr; margin-top: 1rem; }
-	.topbar__tag { display: none; }
-	.topbar__inner { justify-content: flex-end; }
+	.topbar__inner { justify-content: space-between; }
 }
 @media (max-width: 520px) {
 	body { font-size: 1rem; }

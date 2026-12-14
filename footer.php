@@ -11,7 +11,7 @@
 		<div class="footer-bottom">
 			<p>
 				&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
+				<a href="http://www.lkd.org.tr" rel="noopener">Linux Kullanıcıları Derneği</a>
 				&middot; <?php echo esc_html( lkd_opt( 'footer_note' ) ); ?>
 			</p>
 			<p>

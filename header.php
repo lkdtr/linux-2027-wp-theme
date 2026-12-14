@@ -17,11 +17,11 @@
 <a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'İçeriğe geç', 'linux-wp-theme' ); ?></a>
 
 <header class="site-header">
-	<?php if ( has_nav_menu( 'menu_en' ) ) : ?>
 	<div class="topbar">
 		<div class="container topbar__inner">
-			<span class="topbar__tag"><?php bloginfo( 'description' ); ?></span>
+			<a class="topbar__org" href="http://www.lkd.org.tr">Linux Kullanıcıları Derneği</a>
 			<?php
+			if ( has_nav_menu( 'menu_en' ) ) {
 			wp_nav_menu(
 				array(
 					'theme_location' => 'menu_en',
@@ -32,10 +32,10 @@
 					'depth'          => 1,
 				)
 			);
+			}
 			?>
 		</div>
 	</div>
-	<?php endif; ?>
 
 	<div class="container brand">
 		<a class="brand__link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
