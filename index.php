@@ -57,10 +57,9 @@ $is_front = is_home() && ! is_paged();
 <?php get_template_part( 'template-parts/distro-finder' ); ?>
 <?php endif; ?>
 
-<?php if ( ! $is_front ) : ?>
-<div class="container layout <?php echo is_active_sidebar( 'sidebar-1' ) ? 'layout--sidebar' : 'layout--full'; ?>">
+<div class="container layout <?php echo ( ! $is_front && is_active_sidebar( 'sidebar-1' ) ) ? 'layout--sidebar' : 'layout--full'; ?>">
 	<div class="layout__main">
-		<h2 class="section-title"><?php echo $is_front ? esc_html__( 'Son Yazılar', 'linux-wp-theme' ) : esc_html__( 'Yazılar', 'linux-wp-theme' ); ?></h2>
+		<h2 class="section-title"><?php echo $is_front ? esc_html__( 'Haberler', 'linux-wp-theme' ) : esc_html__( 'Yazılar', 'linux-wp-theme' ); ?></h2>
 
 		<?php if ( have_posts() ) : ?>
 			<div class="cards">
@@ -76,9 +75,12 @@ $is_front = is_home() && ! is_paged();
 			<p><?php esc_html_e( 'Henüz yazı yok.', 'linux-wp-theme' ); ?></p>
 		<?php endif; ?>
 	</div>
-	<?php get_sidebar(); ?>
+	<?php
+	if ( ! $is_front ) {
+		get_sidebar();
+	}
+	?>
 </div>
 
-<?php endif; ?>
 
 <?php get_footer(); ?>
