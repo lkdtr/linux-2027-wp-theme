@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LKD_VERSION', '1.0.7' );
+define( 'LKD_VERSION', '1.0.8' );
 
 // links.php şablonu wp_list_bookmarks() kullanıyor; Bağlantı Yöneticisi'ni yeniden etkinleştir.
 add_filter( 'pre_option_link_manager_enabled', '__return_true' );

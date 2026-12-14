@@ -182,7 +182,7 @@ p { margin: 0 0 1em; }
 .layout { display: grid; gap: 2.5rem; padding-block: 2.5rem; }
 .layout--sidebar { grid-template-columns: minmax(0, 1fr) 300px; }
 .layout--full, .layout--narrow { grid-template-columns: minmax(0, 1fr); }
-.layout--narrow > .layout__main { max-width: 800px; margin-inline: auto; width: 100%; }
+.layout--narrow > .layout__main { width: 100%; }
 .section-title { margin: 0 0 1.2rem; font-size: 1.5rem; }
 .archive-header { margin-bottom: 1.5rem; }
 .archive-title { margin: 0 0 .4rem; font-size: 2rem; }
