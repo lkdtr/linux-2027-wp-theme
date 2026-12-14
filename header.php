@@ -71,7 +71,9 @@
 				'fallback_cb'    => false,
 			);
 			wp_nav_menu( $args );
-			get_search_form();
+			if ( ! lkd_is_landing() ) {
+				get_search_form();
+			}
 			?>
 		</div>
 	</nav>

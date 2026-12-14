@@ -415,3 +415,4 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 .finder__none .finder__title { color: var(--accent); }
 .finder__alts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; }
 .finder__alts .btn { font-size: .88rem; padding: .5rem 1rem; }
+.bottom-area--single { grid-template-columns: 1fr; }

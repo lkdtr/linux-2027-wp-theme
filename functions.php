@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LKD_VERSION', '1.0.3' );
+define( 'LKD_VERSION', '1.0.4' );
 
 // links.php şablonu wp_list_bookmarks() kullanıyor; Bağlantı Yöneticisi'ni yeniden etkinleştir.
 add_filter( 'pre_option_link_manager_enabled', '__return_true' );
@@ -337,3 +337,10 @@ function lkd_finder_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'lkd_finder_assets' );
+
+/**
+ * Açılış (ana) sayfası mı? Bu sayfada arama ve yazı listesi gösterilmez; iç sayfalarda gösterilir.
+ */
+function lkd_is_landing() {
+	return is_home() && ! is_paged();
+}

@@ -57,6 +57,7 @@ $is_front = is_home() && ! is_paged();
 <?php get_template_part( 'template-parts/distro-finder' ); ?>
 <?php endif; ?>
 
+<?php if ( ! $is_front ) : ?>
 <div class="container layout <?php echo is_active_sidebar( 'sidebar-1' ) ? 'layout--sidebar' : 'layout--full'; ?>">
 	<div class="layout__main">
 		<h2 class="section-title"><?php echo $is_front ? esc_html__( 'Son Yazılar', 'linux-wp-theme' ) : esc_html__( 'Yazılar', 'linux-wp-theme' ); ?></h2>
@@ -77,5 +78,7 @@ $is_front = is_home() && ! is_paged();
 	</div>
 	<?php get_sidebar(); ?>
 </div>
+
+<?php endif; ?>
 
 <?php get_footer(); ?>
