@@ -48,8 +48,21 @@
 			out.replaceChildren( el( 'p', 'finder__warn', 'Lütfen dört soruyu da yanıtlayın.' ) );
 			return;
 		}
-		var ranked = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i }; } )
-			.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } ).slice( 0, 3 );
+		// Paket yönetimi, sürüm modeli ve sistem yönetimi kesin ölçüt; kullanım amacı sıralamayı belirler.
+		function fits( d ) {
+			return ( a.pkg === 'any' || d.pkg === a.pkg ) && ( a.rel === 'any' || has( d.rel, a.rel ) ) && has( d.sys, a.sys );
+		}
+		var all = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i, ok: fits( d ) }; } );
+		var pool = all.filter( function ( x ) { return x.ok; } );
+		var exact = pool.length > 0;
+		if ( ! exact ) { pool = all; }
+		var ranked = pool.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } ).slice( 0, 3 );
+		var note = null;
+		if ( ! exact ) {
+			note = 'Seçimlerinizin hepsine uyan dağıtım yok; en yakın öneriler:';
+		} else if ( ! matches( ranked[ 0 ].d, a ).use ) {
+			note = 'Seçtiğiniz paket/sürüm/yönetim ölçütlerine uyan dağıtımlar “' + NAMES.use[ a.use ] + '” için kılavuzda ayrıca listelenmiyor; yine de bunlar ölçütlerinize uyuyor:';
+		}
 
 		var wrap = el( 'div', 'finder__cards' );
 		ranked.forEach( function ( item, i ) {
@@ -79,7 +92,10 @@
 			more.appendChild( l );
 			if ( i < SECTIONS.length - 1 ) { more.appendChild( document.createTextNode( ' · ' ) ); }
 		} );
-		out.replaceChildren( el( 'h3', 'finder__title', 'Size önerdiklerimiz' ), wrap, more );
+		var kids = [ el( 'h3', 'finder__title', 'Size önerdiklerimiz' ) ];
+		if ( note ) { kids.push( el( 'p', 'finder__note', note ) ); }
+		kids.push( wrap, more );
+		out.replaceChildren.apply( out, kids );
 		out.focus();
 	} );
 }() );
