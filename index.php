@@ -24,7 +24,7 @@ $is_front = is_home() && ! is_paged();
 				<div class="term__bar"><i></i><i></i><i></i></div>
 				<pre class="term__body"><span class="c1">$</span> sudo apt install özgürlük
 <span class="c2">Okunuyor... Bitti</span>
-<span class="c2">LKD 25 yaşında 🐧</span>
+<span class="c2">LKD 26 yaşında 🐧</span>
 <span class="c1">$</span> <span class="cur"></span></pre>
 			</div>
 			<img class="hero__tux" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/tux-cap.png' ); ?>" alt="" width="120" height="143" loading="lazy">
