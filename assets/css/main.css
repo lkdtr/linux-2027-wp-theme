@@ -410,3 +410,4 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 .finder__card h3 + p { padding-right: 52px; }
 .finder__note { color: var(--muted); margin: 0 0 1rem; font-size: .93rem; }
 .finder__others { margin: 1rem 0 0; font-size: .95rem; }
+.finder__miss { color: var(--accent) !important; }

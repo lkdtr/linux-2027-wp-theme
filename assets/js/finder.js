@@ -55,13 +55,20 @@
 		var all = cfg.distros.map( function ( d, i ) { return { d: d, s: score( d, a ), i: i, ok: fits( d ) }; } );
 		var pool = all.filter( function ( x ) { return x.ok; } );
 		var exact = pool.length > 0;
-		if ( ! exact ) { pool = all; }
+		if ( ! exact ) {
+			// Hiçbiri tüm ölçütlere uymuyor: sistem yönetimi > paket > sürüm > kullanım sırasıyla en yakınları bul.
+			all.forEach( function ( x ) {
+				var m = matches( x.d, a );
+				x.s = ( m.sys ? 8 : 0 ) + ( a.pkg !== 'any' && x.d.pkg === a.pkg ? 4 : 0 ) + ( m.rel ? 2 : 0 ) + ( m.use ? 1 : 0 );
+			} );
+			pool = all;
+		}
 		pool.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } );
 		var ranked = pool.slice( 0, 3 );
 		var others = exact ? pool.slice( 3 ) : [];
 		var note = null;
 		if ( ! exact ) {
-			note = 'Seçimlerinizin hepsine uyan dağıtım yok; en yakın öneriler:';
+			note = 'Seçimlerinizin hepsine uyan dağıtım yok. Sistem yönetimi ve paket tercihinize öncelik vererek en yakın dağıtımları listeledik; her kartta neyin uymadığı yazıyor:';
 		} else if ( ! matches( ranked[ 0 ].d, a ).use ) {
 			note = 'Seçtiğiniz paket/sürüm/yönetim ölçütlerine uyan dağıtımlar “' + NAMES.use[ a.use ] + '” için kılavuzda ayrıca listelenmiyor; yine de bunlar ölçütlerinize uyuyor:';
 		}
@@ -81,6 +88,12 @@
 			var ok = [];
 			SECTIONS.forEach( function ( s ) { if ( m[ s[ 0 ] ] ) { ok.push( NAMES[ s[ 0 ] ][ a[ s[ 0 ] ] ] ); } } );
 			if ( ok.length ) { card.appendChild( el( 'p', 'finder__why', 'Uyum: ' + ok.join( ', ' ) + '.' ) ); }
+			var miss = [];
+			if ( ! m.use ) { miss.push( 'kullanım amacı' ); }
+			if ( a.rel !== 'any' && ! m.rel ) { miss.push( 'sürüm modeli' ); }
+			if ( a.pkg !== 'any' && ! m.pkg ) { miss.push( 'paket yönetimi (' + NAMES.pkg[ d.pkg ] + ')' ); }
+			if ( ! m.sys ) { miss.push( 'sistem yönetimi' ); }
+			if ( miss.length ) { card.appendChild( el( 'p', 'finder__miss', 'Uymayan: ' + miss.join( ', ' ) + '.' ) ); }
 			var link = el( 'a', 'btn' + ( i === 0 ? ' btn--accent' : '' ), d.n + ' profilini aç →' );
 			link.href = cfg.base + d.s + '/';
 			card.appendChild( link );
