@@ -409,3 +409,4 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 @media (prefers-color-scheme: dark) { .site-header { background: #0d0d0d; } .brand__link { background: #fff; border-radius: 10px; padding: 4px 10px; } .entry__content img { background-color: transparent; } }
 .finder__card h3 + p { padding-right: 52px; }
 .finder__note { color: var(--muted); margin: 0 0 1rem; font-size: .93rem; }
+.finder__others { margin: 1rem 0 0; font-size: .95rem; }

@@ -56,7 +56,9 @@
 		var pool = all.filter( function ( x ) { return x.ok; } );
 		var exact = pool.length > 0;
 		if ( ! exact ) { pool = all; }
-		var ranked = pool.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } ).slice( 0, 3 );
+		pool.sort( function ( x, y ) { return y.s - x.s || x.i - y.i; } );
+		var ranked = pool.slice( 0, 3 );
+		var others = exact ? pool.slice( 3 ) : [];
 		var note = null;
 		if ( ! exact ) {
 			note = 'Seçimlerinizin hepsine uyan dağıtım yok; en yakın öneriler:';
@@ -94,7 +96,18 @@
 		} );
 		var kids = [ el( 'h3', 'finder__title', 'Size önerdiklerimiz' ) ];
 		if ( note ) { kids.push( el( 'p', 'finder__note', note ) ); }
-		kids.push( wrap, more );
+		kids.push( wrap );
+		if ( others.length ) {
+			var ol = el( 'p', 'finder__others', 'Ölçütlerinize uyan diğer dağıtımlar: ' );
+			others.forEach( function ( o, k ) {
+				var l = el( 'a', '', o.d.n );
+				l.href = cfg.base + o.d.s + '/';
+				ol.appendChild( l );
+				if ( k < others.length - 1 ) { ol.appendChild( document.createTextNode( ', ' ) ); }
+			} );
+			kids.push( ol );
+		}
+		kids.push( more );
 		out.replaceChildren.apply( out, kids );
 		out.focus();
 	} );
