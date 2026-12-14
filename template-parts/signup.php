@@ -6,7 +6,7 @@
  */
 $res = lkd_handle_signup();
 ?>
-<section id="bottom_area" class="bottom-area<?php echo lkd_is_landing() ? ' bottom-area--single' : ''; ?>">
+<section id="bottom_area" class="bottom-area">
 	<div class="signup" id="duyuru-kayit">
 		<?php if ( $res && $res['ok'] ) : ?>
 			<p class="signup__msg" role="status"><?php echo esc_html( $res['msg'] ); ?>
@@ -27,7 +27,6 @@ $res = lkd_handle_signup();
 		<?php endif; ?>
 	</div>
 
-	<?php if ( ! lkd_is_landing() ) : ?>
 	<div class="gsearch" id="google_search">
 		<form target="google_window" action="https://www.google.com.tr/custom" method="get">
 			<input type="hidden" value="www.linux.org.tr;liste.linux.org.tr;listweb.bilkent.edu.tr" name="domains">
@@ -48,5 +47,4 @@ $res = lkd_handle_signup();
 			<input type="hidden" value="tr" name="hl">
 		</form>
 	</div>
-	<?php endif; ?>
 </section>
