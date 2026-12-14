@@ -12,7 +12,11 @@ get_header();
 		while ( have_posts() ) :
 			the_post();
 			?>
+			<?php if ( ! has_post_thumbnail() ) : ?>
+				<?php get_template_part( 'template-parts/page-hero' ); ?>
+			<?php endif; ?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry entry--page' ); ?>>
+				<?php if ( has_post_thumbnail() ) : ?>
 				<?php
 				$crumbs = array_reverse( get_post_ancestors( get_the_ID() ) );
 				if ( $crumbs ) :
@@ -28,6 +32,7 @@ get_header();
 				<header class="entry__header">
 					<h1 class="entry__title"><?php the_title(); ?></h1>
 				</header>
+				<?php endif; ?>
 
 				<?php if ( has_post_thumbnail() ) : ?>
 					<figure class="entry__thumb"><?php the_post_thumbnail( 'large' ); ?></figure>

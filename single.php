@@ -13,7 +13,11 @@ get_header();
 		while ( have_posts() ) :
 			the_post();
 			?>
+			<?php if ( ! has_post_thumbnail() ) : ?>
+				<?php get_template_part( 'template-parts/page-hero' ); ?>
+			<?php endif; ?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry' ); ?>>
+				<?php if ( has_post_thumbnail() ) : ?>
 				<header class="entry__header">
 					<p class="card__meta">
 						<?php lkd_posted_on(); ?>
@@ -25,6 +29,7 @@ get_header();
 					</p>
 					<h1 class="entry__title"><?php the_title(); ?></h1>
 				</header>
+				<?php endif; ?>
 
 				<?php if ( has_post_thumbnail() ) : ?>
 					<figure class="entry__thumb"><?php the_post_thumbnail( 'large' ); ?></figure>
