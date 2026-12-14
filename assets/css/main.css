@@ -448,3 +448,11 @@ tbody tr:nth-child(even) td { background: rgba(127, 127, 127, .06); }
 .page-hero__meta { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .9rem 0 0; font-size: .88rem; color: rgba(255, 255, 255, .8); }
 .page-hero .chip { background: var(--sun); color: #111; }
 @media (max-width: 600px) { .page-hero__art { height: 140px; right: .5rem; } }
+
+/* JS çalışmazsa (önbellek/birleştirme eklentisi vb.) mobilde menü kapalı kalmasın. */
+@media (max-width: 960px) {
+	.no-js .primary-nav { display: block; }
+	.no-js .nav-toggle { display: none; }
+	.no-js .menu--primary .sub-menu { display: block; }
+}
+@media (prefers-color-scheme: dark) { .nav-toggle { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .08); } }

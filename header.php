@@ -5,11 +5,14 @@
  * @package linux-wp-theme
  */
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> class="<?php echo lkd_is_amp() ? 'js' : 'no-js'; ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<?php if ( ! lkd_is_amp() ) : ?>
+<script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
+<?php endif; ?>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -50,12 +53,12 @@
 		<div class="brand__banner">
 			<?php if ( is_active_sidebar( 'header-banner' ) ) : ?>
 				<?php dynamic_sidebar( 'header-banner' ); ?>
-			<?php else : ?>
+			<?php elseif ( ! lkd_is_amp() ) : ?>
 				<iframe title="<?php esc_attr_e( 'Reklam', 'linux-wp-theme' ); ?>" id="af501f86" name="af501f86" src="https://reklam.lkd.org.tr/www/delivery/afr.php?zoneid=1&amp;target=_blank&amp;cb=<?php echo esc_attr( (string) wp_rand() ); ?>" loading="lazy" scrolling="no" width="468" height="60" allow="autoplay"></iframe>
 			<?php endif; ?>
 		</div>
 
-		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+		<button id="nav-toggle-btn" class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
 			<span class="nav-toggle__bars" aria-hidden="true"></span>
 			<span class="screen-reader-text"><?php esc_html_e( 'Menü', 'linux-wp-theme' ); ?></span>
 		</button>
@@ -68,7 +71,7 @@
 				'theme_location' => 'menu',
 				'container'      => false,
 				'menu_class'     => 'menu menu--primary',
-				'fallback_cb'    => false,
+				'fallback_cb'    => 'lkd_menu_fallback',
 			);
 			wp_nav_menu( $args );
 			if ( ! lkd_is_landing() ) {

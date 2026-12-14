@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LKD_VERSION', '1.0.15' );
+define( 'LKD_VERSION', '1.0.18' );
 
 // links.php şablonu wp_list_bookmarks() kullanıyor; Bağlantı Yöneticisi'ni yeniden etkinleştir.
 add_filter( 'pre_option_link_manager_enabled', '__return_true' );
@@ -61,6 +61,11 @@ add_action( 'after_setup_theme', 'lkd_content_width', 0 );
 function lkd_assets() {
 	wp_enqueue_style( 'lkd-style', get_stylesheet_uri(), array(), LKD_VERSION );
 	wp_enqueue_style( 'lkd-main', get_template_directory_uri() . '/assets/css/main.css', array( 'lkd-style' ), LKD_VERSION );
+
+	// AMP'de özel JS çalışmaz; menü düğmesini AMP eklentisi sağlar (bkz. add_theme_support 'amp').
+	if ( lkd_is_amp() ) {
+		return;
+	}
 	wp_enqueue_script( 'lkd-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), LKD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -323,7 +328,7 @@ function lkd_distros() {
 }
 
 function lkd_finder_assets() {
-	if ( ! is_home() || is_paged() ) {
+	if ( ! is_home() || is_paged() || lkd_is_amp() ) {
 		return;
 	}
 	wp_enqueue_script( 'lkd-finder', get_template_directory_uri() . '/assets/js/finder.js', array(), LKD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -345,3 +350,53 @@ function lkd_is_landing() {
 	return is_home() && ! is_paged();
 }
 
+
+
+/**
+ * Ana menü konuma atanmamışsa sayfaları listeleyen yedek menü.
+ */
+function lkd_menu_fallback() {
+	echo '<ul class="menu menu--primary">';
+	wp_list_pages(
+		array(
+			'title_li' => '',
+			'depth'    => 2,
+		)
+	);
+	echo '</ul>';
+}
+
+
+/**
+ * Şu an AMP sayfası mı sunuluyor? (AMP eklentisi yoksa her zaman false.)
+ */
+function lkd_is_amp() {
+	return function_exists( 'amp_is_request' ) && amp_is_request();
+}
+
+/**
+ * AMP desteği (resmî AMP eklentisi, "eşleştirilmiş/paired" mod).
+ * Normal sayfalar aynen kalır; her sayfanın ?amp karşılığı bu tema ile sunulur.
+ * Mobil menü düğmesi ve alt menü okları AMP eklentisi tarafından amp-bind ile üretilir.
+ */
+function lkd_amp_support() {
+	add_theme_support(
+		'amp',
+		array(
+			'paired'            => true,
+			'nav_menu_toggle'   => array(
+				'nav_container_id'           => 'primary-nav',
+				'nav_container_toggle_class' => 'is-open',
+				'menu_button_id'             => 'nav-toggle-btn',
+				'menu_button_toggle_class'   => 'is-open',
+			),
+			'nav_menu_dropdown' => array(
+				'sub_menu_button_class'        => 'submenu-toggle',
+				'sub_menu_button_toggle_class' => 'is-open',
+				'expand_text'                  => __( 'Alt menüyü aç', 'linux-wp-theme' ),
+				'collapse_text'                => __( 'Alt menüyü kapat', 'linux-wp-theme' ),
+			),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'lkd_amp_support' );

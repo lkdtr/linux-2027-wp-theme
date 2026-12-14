@@ -11,6 +11,9 @@ $res = lkd_handle_signup();
 		<?php if ( $res && $res['ok'] ) : ?>
 			<p class="signup__msg" role="status"><?php echo esc_html( $res['msg'] ); ?>
 				<a href="https://liste.linux.org.tr/kurallar.php"><?php esc_html_e( '[KURALLAR]', 'linux-wp-theme' ); ?></a></p>
+		<?php elseif ( lkd_is_amp() ) : ?>
+			<p class="signup__text"><?php esc_html_e( 'Duyurulardan haberdar olmak için, duyuru listemize kaydolun!', 'linux-wp-theme' ); ?>
+				<a class="btn btn--accent" href="<?php echo esc_url( ( function_exists( 'amp_get_slug' ) ? remove_query_arg( amp_get_slug() ) : home_url( '/' ) ) . '#duyuru-kayit' ); ?>"><?php esc_html_e( 'Kaydol', 'linux-wp-theme' ); ?></a></p>
 		<?php else : ?>
 			<form action="#bottom_area" method="post" class="signup__form">
 				<label for="duyuru-email" class="signup__text"><?php esc_html_e( 'Duyurulardan haberdar olmak için, duyuru listemize kaydolun!', 'linux-wp-theme' ); ?></label>

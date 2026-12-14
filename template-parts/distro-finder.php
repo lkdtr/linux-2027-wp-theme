@@ -54,6 +54,9 @@ $qs = array(
 			<h2 id="finder-title"><?php esc_html_e( 'Hangi Linux bana uygun?', 'linux-wp-theme' ); ?></h2>
 			<p><?php esc_html_e( 'Kılavuzdaki ölçütlere göre ihtiyacınızı seçin; en uygun dağıtımı önerelim ve profil sayfasını açalım.', 'linux-wp-theme' ); ?></p>
 		</div>
+		<?php if ( lkd_is_amp() ) : ?>
+			<p><a class="btn btn--accent" href="<?php echo esc_url( home_url( '/dagitimlar-kilavuzu/' ) ); ?>"><?php esc_html_e( 'Dağıtımlar Kılavuzu’nu aç →', 'linux-wp-theme' ); ?></a></p>
+		<?php else : ?>
 		<form class="finder__form" data-finder novalidate>
 			<?php
 			$first = true;
@@ -80,5 +83,6 @@ $qs = array(
 			</div>
 		</form>
 		<div class="finder__result" data-finder-result aria-live="polite" tabindex="-1"></div>
+		<?php endif; ?>
 	</div>
 </section>
